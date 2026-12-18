@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VTU Sem 1 Progress Tracker</title>
+<meta name="claude:search" content="A daily study progress tracker for VTU Semester 1 (Mathematics, Physics, C Programming, Mechanical, CAED, Kannada). Tick Learn, Practice, Revision, Module Test and Done for 30 modules, record test scores, and see today's subjects from the weekly rotation. Looks like a clean checklist dashboard; also called a syllabus tracker or study planner.">
+<style>
+:root{--bg:#f5f7fb;--surface:#fff;--ink:#16202e;--muted:#5d6b7e;--line:#dde3ec;--accent:#2a5bd7;--ok:#1f9d63;--soft:#eaf0fd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1520;--surface:#18202e;--ink:#e8edf5;--muted:#93a1b6;--line:#2a3547;--accent:#6f93f5;--ok:#3ccf8a;--soft:#1f2b44}}
+:root[data-theme="dark"]{--bg:#0f1520;--surface:#18202e;--ink:#e8edf5;--muted:#93a1b6;--line:#2a3547;--accent:#6f93f5;--ok:#3ccf8a;--soft:#1f2b44}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6rem;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 18px}
+.top{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0)}
+.ring div{width:92px;height:92px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-size:1.7rem;font-weight:700}
+.subs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px}
+.sb{font-size:.88rem}.sb .l{display:flex;justify-content:space-between}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:3px}.bar i{display:block;height:100%;background:var(--c,var(--accent));width:0;transition:width .25s}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px}
+.panel h2{font-size:1.05rem;margin:0 0 10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.slot{background:var(--soft);border-radius:10px;padding:10px 12px}
+.slot b{display:block}.slot span{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 13px;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.group{margin-bottom:18px}
+.group>h3{margin:0 0 8px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.mod{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.mod.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.mt{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:600}
+.mt small{color:var(--muted);font-weight:400}
+.kn{width:100%;margin-top:6px;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.steps label{display:flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;user-select:none;font-size:.92rem}
+.steps label:has(input:checked){background:var(--soft);border-color:var(--accent)}
+.steps label.dn:has(input:checked){background:var(--ok);border-color:var(--ok);color:#fff}
+.steps label.off{opacity:.45;cursor:not-allowed}
+.steps input{width:18px;height:18px;accent-color:var(--accent)}
+.sc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:.88rem;color:var(--muted)}
+.sc input{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.sc .n{width:66px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.foot button{font:inherit;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.note{color:var(--muted);font-size:.85rem;margin-top:14px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.top{grid-template-columns:1fr;justify-items:center}.subs{width:100%}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>VTU Semester 1 progress tracker</h1>
+  <p class="sub" id="date"></p>
+
+  <section class="top">
+    <div class="ring" id="ring" style="--p:0"><div id="pct">0%</div></div>
+    <div>
+      <div id="count" style="font-weight:600;margin-bottom:8px"></div>
+      <div class="subs" id="subs"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="todayTitle">Today</h2>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <div class="tabs" id="tabs" role="group" aria-label="Filter subjects"></div>
+  <div id="list"></div>
+
+  <div class="foot">
+    <button id="theme">Switch light / dark</button>
+    <button id="exp">Copy progress summary</button>
+    <button id="reset">Reset all progress</button>
+  </div>
+  <p class="note">Finish Learn, Practice, Revision and Module Test, then tick Done. CAED M5 is for CIE only; confirm the SEE scope with your faculty. Progress is saved in this browser on this device.</p>
+</div>
+
+<script>
+var SUBJ=[
+{k:"Mathematics",c:"#4f6bed",m:["Calculus","Vector Calculus","Linear Equations, Eigenvalues & Eigenvectors","Vector Space","Linear Transformation"]},
+{k:"Physics",c:"#c2410c",m:["Quantum Mechanics","Electrical Properties of Metals & Semiconductors","Superconductivity","Photonics","Quantum Computing"]},
+{k:"C Programming",c:"#0f8b8d",m:["Computing, C Overview & Expressions","Console I/O & Statements","Arrays, Strings & Pointers","Functions & Dynamic Memory","Structures, Unions, Enums & typedef"]},
+{k:"Mechanical",c:"#7c3aed",m:["Introduction & Engineering Solutions","Engines, EVs & Power Transmission","Engineering, Composite & Smart Materials","Manufacturing, Welding, Machine Tools & CNC","Automation, Mechatronics, Sensors & ADAS"]},
+{k:"CAED",c:"#b4236b",m:["Introduction, CAD & Orthographic Projections","Orthographic Projection of Solids","Sections & Development of Solids","Isometric Views & Conversion","Network Drawing & 3D Modelling (CIE only)"]},
+{k:"Kannada",c:"#b7791f",m:["","","","",""]}
+];
+var STEPS=["Learn","Practice","Revision","Module test","Done"];
+var ROT={1:["Physics","Mathematics","C Programming"],2:["Physics","Mechanical","CAED"],3:["Physics","Mathematics","C Programming"],4:["Physics","Mathematics","Mechanical"],5:["Physics","C Programming","CAED"],6:["Mathematics","Mechanical","CAED"],0:["Weekly test","Kannada","Backlog"]};
+var TIMES=[["9:00–11:00","Session 1","Main subject"],["11:30–1:00","Session 2","Second subject"],["2:00–4:00","Session 3","Third subject"],["5:00–6:00","Revision","Quick test + corrections"]];
+var KEY="vtu-sem1-tracker-v1",S={c:{},s:{},n:{}},filter="today";
+
+try{var raw=localStorage.getItem(KEY);if(raw)S=JSON.parse(raw)}catch(e){}
+S.c=S.c||{};S.s=S.s||{};S.n=S.n||{};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function id(si,mi){return si+"-"+mi}
+function chk(i){return S.c[i]||(S.c[i]=[0,0,0,0,0])}
+function modPct(i){var a=chk(i);return a.reduce(function(x,y){return x+y},0)/5}
+
+var now=new Date(),dow=now.getDay(),days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+document.getElementById("date").textContent=now.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+function renderToday(){
+  var t=ROT[dow];
+  document.getElementById("todayTitle").textContent=days[dow]+"’s plan: "+t.join(", ");
+  var box=document.getElementById("slots");box.innerHTML="";
+  TIMES.forEach(function(r,i){
+    var d=el("div","slot");
+    var sub=i<3?t[i]:"Quick test + corrections";
+    d.appendChild(el("b",null,r[0]+"  "+sub));
+    d.appendChild(el("span",null,i<3?r[1]+" · "+r[2]:r[1]));
+    box.appendChild(d);
+  });
+}
+
+function renderTabs(){
+  var tb=document.getElementById("tabs");tb.innerHTML="";
+  var opts=[["today","Today"],["all","All subjects"]].concat(SUBJ.map(function(s){return [s.k,s.k]}));
+  opts.forEach(function(o){
+    var b=el("button",null,o[1]);b.setAttribute("aria-pressed",String(filter===o[0]));
+    b.onclick=function(){filter=o[0];renderTabs();renderList()};
+    tb.appendChild(b);
+  });
+}
+
+function renderList(){
+  var L=document.getElementById("list");L.innerHTML="";
+  var today=ROT[dow];
+  var shown=SUBJ.filter(function(s){return filter==="all"||filter===s.k||(filter==="today"&&(today.indexOf(s.k)>-1||(s.k==="Kannada"&&dow===0)))});
+  if(!shown.length){L.appendChild(el("p","note","No subjects match this filter."));return}
+  shown.forEach(function(s){
+    var si=SUBJ.indexOf(s),g=el("div","group");
+    var h=el("h3");var dot=el("span","dot");dot.style.setProperty("--c",s.c);h.appendChild(dot);h.appendChild(document.createTextNode(s.k));g.appendChild(h);
+    s.m.forEach(function(name,mi){
+      var i=id(si,mi),a=chk(i),sc=S.s[i]||(S.s[i]={});
+      var m=el("div","mod"+(a[4]?" done":""));m.style.setProperty("--c",s.c);
+      var t=el("div","mt");
+      t.appendChild(el("span",null,"Module "+(mi+1)+(name?" · "+name:"")));
+      t.appendChild(el("small",null,Math.round(modPct(i)*100)+"%"));
+      m.appendChild(t);
+      if(s.k==="Kannada"){
+        var inp=el("input","kn");inp.placeholder="Write chapter or topic here";inp.value=S.n[i]||"";inp.setAttribute("aria-label","Kannada module "+(mi+1)+" topic");
+        inp.oninput=function(){S.n[i]=inp.value;save()};m.appendChild(inp);
+      }
+      var st=el("div","steps");
+      STEPS.forEach(function(lab,k){
+        var l=el("label",k===4?"dn":"");var cb=el("input");cb.type="checkbox";cb.checked=!!a[k];
+        var locked=k===4&&!(a[0]&&a[1]&&a[2]&&a[3]);
+        if(locked&&!a[4]){cb.disabled=true;l.className+=" off";l.title="Finish the first four steps to tick Done"}
+        cb.onchange=function(){
+          a[k]=cb.checked?1:0;
+          if(k<4&&!cb.checked)a[4]=0;
+          save();renderAll();
+        };
+        l.appendChild(cb);l.appendChild(document.createTextNode(lab));st.appendChild(l);
+      });
+      m.appendChild(st);
+      var r=el("div","sc");r.appendChild(document.createTextNode("Test record:"));
+      var d=el("input");d.type="date";d.value=sc.d||"";d.setAttribute("aria-label","Test date");d.onchange=function(){sc.d=d.value;save()};
+      var x=el("input","n");x.type="number";x.min="0";x.placeholder="Score";x.value=sc.a||"";x.setAttribute("aria-label","Score");x.oninput=function(){sc.a=x.value;save()};
+      var y=el("input","n");y.type="number";y.min="0";y.placeholder="Out of";y.value=sc.t||"";y.setAttribute("aria-label","Out of");y.oninput=function(){sc.t=y.value;save()};
+      r.appendChild(d);r.appendChild(x);r.appendChild(document.createTextNode("/"));r.appendChild(y);
+      m.appendChild(r);g.appendChild(m);
+    });
+    L.appendChild(g);
+  });
+}
+
+function renderTop(){
+  var tot=0,done=0,subs=document.getElementById("subs");subs.innerHTML="";
+  SUBJ.forEach(function(s,si){
+    var sp=0,sd=0;
+    s.m.forEach(function(_,mi){var i=id(si,mi);sp+=modPct(i);if(chk(i)[4])sd++});
+    tot+=sp;done+=sd;
+    var p=Math.round(sp/5*100),d=el("div","sb"),l=el("div","l");
+    l.appendChild(el("span",null,s.k));l.appendChild(el("span",null,sd+"/5 done · "+p+"%"));
+    var b=el("div","bar"),f=el("i");f.style.width=p+"%";f.style.setProperty("--c",s.c);b.appendChild(f);
+    d.appendChild(l);d.appendChild(b);subs.appendChild(d);
+  });
+  var p=Math.round(tot/30*100);
+  document.getElementById("ring").style.setProperty("--p",p);
+  document.getElementById("pct").textContent=p+"%";
+  document.getElementById("count").textContent=done+" of 30 modules done";
+}
+function renderAll(){renderTop();renderList()}
+
+document.getElementById("theme").onclick=function(){
+  var r=document.documentElement,cur=r.getAttribute("data-theme");
+  var dark=cur?cur==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+document.getElementById("exp").onclick=function(){
+  var out=["VTU Sem 1 progress ("+now.toLocaleDateString("en-IN")+")"];
+  SUBJ.forEach(function(s,si){
+    var d=0;s.m.forEach(function(_,mi){if(chk(id(si,mi))[4])d++});
+    out.push(s.k+": "+d+"/5 modules done");
+  });
+  var txt=out.join("\n"),btn=this;
+  function ok(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy progress summary"},1500)}
+  try{navigator.clipboard.writeText(txt).then(ok,function(){btn.textContent="Copy not allowed here"})}catch(e){btn.textContent="Copy not allowed here"}
+};
+var rs=document.getElementById("reset");
+rs.onclick=function(){
+  if(rs.dataset.armed){S={c:{},s:{},n:{}};save();rs.dataset.armed="";rs.textContent="Reset all progress";renderAll();return}
+  rs.dataset.armed="1";rs.textContent="Tap again to erase everything";
+  setTimeout(function(){rs.dataset.armed="";rs.textContent="Reset all progress"},4000);
+};
+
+renderToday();renderTabs();renderAll();
+</script>
+</body>
+</html>
